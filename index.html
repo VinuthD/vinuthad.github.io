@@ -412,6 +412,76 @@
     .marquee,.bm-track{animation-duration:120s;}
     .bob,.wave,.status-pill .dot{animation:none;}
   }
+  /* ---------- show more projects ---------- */
+  .project-row.pr-extra{display:none;}
+  .projects.expanded .project-row.pr-extra{display:grid;animation:prIn .6s var(--ease) both;}
+  @keyframes prIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .projects:not(.expanded) .project-row:nth-child(4){border-bottom:1px solid var(--line-2);}
+  .pr-more-wrap{max-width:1100px;margin:44px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .pr-more{cursor:pointer;}
+  .pr-more-t{font-weight:500;}
+  .pr-more-i{transition:transform .45s var(--ease);}
+  .pr-more[aria-expanded="true"] .pr-more-i{transform:rotate(180deg);}
+  .pr-more-hint{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint);}
+  body.has-cursor .pr-more{cursor:none;}
+  @media (prefers-reduced-motion: reduce){ .projects.expanded .project-row.pr-extra{animation:none;} }
+
+  /* ---------- project detail pop-up ---------- */
+  .project-row{cursor:pointer;}
+  .project-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+  .pm{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:4vh 4vw;visibility:hidden;pointer-events:none;}
+  .pm.open{visibility:visible;pointer-events:auto;}
+  .pm-backdrop{position:absolute;inset:0;background:rgba(14,14,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s ease;}
+  .pm.open .pm-backdrop{opacity:1;}
+  .pm-panel{position:relative;width:100%;max-width:900px;max-height:92vh;background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 50px 100px -30px rgba(14,14,20,.55);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .35s ease, transform .55s var(--ease);}
+  .pm.open .pm-panel{opacity:1;transform:none;}
+  .pm-scroll{overflow-y:auto;overscroll-behavior:contain;flex:1;}
+  .pm-head{position:relative;padding:44px 48px 38px;background:var(--c,var(--yellow));color:var(--t,var(--ink));overflow:hidden;}
+  .pm-head::after{content:attr(data-num);position:absolute;right:-10px;bottom:-46px;font-family:var(--disp);font-weight:700;font-size:220px;letter-spacing:-.06em;line-height:1;opacity:.12;pointer-events:none;}
+  .pm-kind{padding-right:56px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;}
+  .pm-title{font-family:var(--disp);font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:14px 0 12px;max-width:85%;}
+  .pm-tagline{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,23px);opacity:.9;max-width:80%;}
+  .pm-award{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:11.5px;background:var(--ink);color:#fff;padding:6px 12px;border-radius:8px;letter-spacing:.02em;}
+  .pm-close{position:absolute;top:18px;right:18px;z-index:3;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .4s var(--ease), background .3s, color .3s;box-shadow:0 6px 18px -8px rgba(0,0,0,.3);}
+  .pm-close:hover{transform:rotate(90deg);background:var(--ink);color:#fff;}
+  .pm-close svg{width:16px;height:16px;}
+  .pm-body{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;padding:40px 48px 36px;}
+  .pm-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .pm-label::before{content:'';width:14px;height:1.5px;background:currentColor;}
+  .pm-block + .pm-block{margin-top:32px;}
+  .pm-overview{font-size:16px;line-height:1.7;color:var(--ink);}
+  .pm-role{font-size:15px;line-height:1.7;color:var(--ink-dim);}
+  .pm-flow{list-style:none;counter-reset:f;position:relative;}
+  .pm-flow::before{content:'';position:absolute;left:13px;top:14px;bottom:14px;width:1.5px;background:var(--line-2);}
+  .pm-flow li{counter-increment:f;position:relative;padding:0 0 16px 44px;font-size:14.5px;line-height:1.55;color:var(--ink-dim);opacity:0;transform:translateY(10px);transition:opacity .45s ease, transform .5s var(--ease);}
+  .pm.open .pm-flow li{opacity:1;transform:none;}
+  .pm-flow li:last-child{padding-bottom:0;}
+  .pm-flow li::before{content:counter(f);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:11.5px;display:flex;align-items:center;justify-content:center;}
+  .pm-flow li b{color:var(--ink);font-weight:600;margin-right:6px;}
+  .pm-side{display:flex;flex-direction:column;gap:30px;}
+  .pm-stack{display:flex;flex-wrap:wrap;gap:8px;}
+  .pm-stack span{font-family:var(--mono);font-size:11.5px;padding:6px 11px;border-radius:100px;border:1px solid var(--line-2);background:var(--bg-alt);color:var(--ink);}
+  .pm-hl{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .pm-hl li{position:relative;padding:12px 14px 12px 40px;border-radius:14px;background:var(--yellow-soft);font-size:14px;line-height:1.5;color:var(--ink);}
+  .pm-hl li::before{content:'✦';position:absolute;left:15px;top:12px;color:var(--accent);}
+  .pm-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 48px;border-top:1px solid var(--line);background:#fff;}
+  .pm-nav{font-family:var(--mono);font-size:12px;padding:11px 18px;border-radius:100px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,border-color .3s;max-width:46%;}
+  .pm-nav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pm-nav:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .pm-count{font-family:var(--mono);font-size:12px;color:var(--ink-faint);}
+  body.has-cursor .pm-close, body.has-cursor .pm-nav{cursor:none;}
+  body.pm-lock{overflow:hidden;}
+  @media(max-width:760px){
+    .pm{padding:0;align-items:flex-end;}
+    .pm-panel{max-height:94vh;border-radius:24px 24px 0 0;transform:translateY(100%);}
+    .pm-head{padding:34px 24px 28px;}
+    .pm-head::after{font-size:150px;bottom:-30px;}
+    .pm-title,.pm-tagline{max-width:100%;}
+    .pm-body{grid-template-columns:1fr;gap:30px;padding:28px 24px;}
+    .pm-foot{padding:14px 18px;}
+    .pm-count{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){ .pm-panel,.pm-flow li{transition:opacity .2s ease;transform:none !important;} }
 </style>
 </head>
 <body class="locked">
@@ -428,8 +498,40 @@
 
 <div class="progress" id="progress"></div>
 <div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-ring" id="cursorRing"><span class="c-label">View</span></div>
 <div class="peek" id="peek"><div class="p-num" id="peekNum">01</div><div class="p-desc" id="peekDesc"></div><div class="p-k" id="peekKind"></div></div>
+
+<!-- PROJECT DETAIL POP-UP -->
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="pm-backdrop" data-close></div>
+  <div class="pm-panel">
+    <button class="pm-close" data-close aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pm-scroll" id="pmScroll">
+      <header class="pm-head" id="pmHead">
+        <div class="pm-kind" id="pmKind"></div>
+        <h3 class="pm-title" id="pmTitle"></h3>
+        <p class="pm-tagline" id="pmTagline"></p>
+        <div class="pm-award" id="pmAward"></div>
+      </header>
+      <div class="pm-body">
+        <div>
+          <div class="pm-block"><div class="pm-label">The story</div><p class="pm-overview" id="pmOverview"></p></div>
+          <div class="pm-block"><div class="pm-label">How it works</div><ol class="pm-flow" id="pmFlow"></ol></div>
+          <div class="pm-block"><div class="pm-label">My role</div><p class="pm-role" id="pmRole"></p></div>
+        </div>
+        <aside class="pm-side">
+          <div><div class="pm-label">Built with</div><div class="pm-stack" id="pmStack"></div></div>
+          <div><div class="pm-label">Why it stands out</div><ul class="pm-hl" id="pmHl"></ul></div>
+        </aside>
+      </div>
+    </div>
+    <div class="pm-foot">
+      <button class="pm-nav" id="pmPrev" aria-label="Previous project">← <span id="pmPrevT"></span></button>
+      <span class="pm-count" id="pmCount"></span>
+      <button class="pm-nav" id="pmNext" aria-label="Next project"><span id="pmNextT"></span> →</button>
+    </div>
+  </div>
+</div>
 
 <nav id="nav">
   <a href="#top" class="nav-mark">Vinuth<b>.</b></a>
@@ -529,7 +631,7 @@
 
       <div class="about-meta">
         <div class="meta-item"><div class="num"><span class="count" data-to="7.70" data-dec="2">0</span></div><div class="label">CGPA · B.E. AI&amp;ML</div></div>
-        <div class="meta-item"><div class="num"><span class="count" data-to="4">0</span><span class="a">+</span></div><div class="label">Shipped Projects</div></div>
+        <div class="meta-item"><div class="num"><span class="count" data-to="11">0</span></div><div class="label">Projects Built</div></div>
         <div class="meta-item"><div class="num"><span class="count" data-to="7">0</span></div><div class="label">Certifications</div></div>
         <div class="meta-item"><div class="num"><span class="count" data-to="2026" data-from="2000">2000</span></div><div class="label">Graduating</div></div>
       </div>
@@ -580,54 +682,135 @@
   <div class="section-head reveal">
     <span class="eyebrow">Selected Work</span>
     <h2 class="split">Projects I've <em>shipped</em></h2>
-    <p>Academic builds and internship work spanning computer vision, NLP, and applied generative AI.</p>
+    <p>Eleven builds across AI, computer vision, NLP, web, product design and automation. Click any project to see the full story.</p>
   </div>
 
-  <div class="projects reveal">
-    <div class="project-row" data-color="#ffc928" data-kind="Final-year project">
+  <div class="projects reveal" id="projectList">
+    <div class="project-row" data-i="0" data-color="#ffc928" data-kind="Final-year B.E. project · Jul–Dec 2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Video-Based MCQ Generator">
       <span class="pnum">01</span>
       <div class="project-main">
         <h3>Video-Based MCQ Generator</h3>
         <div class="tech">Whisper · Gemini 2.5 Flash · Hugging Face · PyTorch · Streamlit</div>
-        <div class="desc">Turns lecture videos into ready-to-use multiple-choice questions — Whisper transcribes, Gemini writes the MCQs.</div>
+        <div class="desc">Drop in a YouTube link or a lecture video and get a scored multiple-choice quiz back, generated straight from what was said.</div>
         <div class="award">★ Selected for state-level poster exhibition</div>
       </div>
       <span class="project-tag">Final Year</span>
       <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
     </div>
 
-    <div class="project-row" data-color="#5b3df5" data-text="#fff" data-kind="Academic · Team of 4">
+    <div class="project-row" data-i="1" data-color="#5b3df5" data-text="#fff" data-kind="Internship project · SkillHigh · Sep–Oct 2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: SkillHigh AI Chatbot">
       <span class="pnum">02</span>
       <div class="project-main">
-        <h3>Object Detection in Railways</h3>
-        <div class="tech">AI/ML · Computer Vision · Team of 4 · May–Jun 2024</div>
-        <div class="desc">A computer-vision model that detects objects on railway tracks.</div>
+        <h3>SkillHigh AI Chatbot</h3>
+        <div class="tech">Python · Sentence Transformers · FAISS · RAG · Streamlit</div>
+        <div class="desc">A RAG-powered support bot that answers questions on SkillHigh courses, internships and FAQs, using the company&#x27;s own content.</div>
+      </div>
+      <span class="project-tag">Internship</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row" data-i="2" data-color="#0e0e14" data-text="#fff" data-kind="Deep Learning internship · Tekcogent · Feb–May 2026" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: AI Crop Health &amp; Disease Detection">
+      <span class="pnum">03</span>
+      <div class="project-main">
+        <h3>AI Crop Health &amp; Disease Detection</h3>
+        <div class="tech">TensorFlow / Keras · OpenCV · CNNs · YOLO · PMFBY</div>
+        <div class="desc">Deep learning that spots crop health, growth stage and disease or pest damage from images, built to speed up crop-insurance assessment.</div>
+      </div>
+      <span class="project-tag">Internship</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row" data-i="3" data-color="#ffc928" data-kind="Academic · Team of 4 · May–Jun 2024" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Railway Object Detection">
+      <span class="pnum">04</span>
+      <div class="project-main">
+        <h3>Railway Object Detection</h3>
+        <div class="tech">YOLOv8 · OpenCV · Object Detection · Team of 4</div>
+        <div class="desc">YOLO-powered detection that spots objects on and around railway tracks, frame by frame.</div>
       </div>
       <span class="project-tag">Academic</span>
       <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
     </div>
 
-    <div class="project-row" data-color="#0e0e14" data-text="#fff" data-kind="Internship · 2025">
-      <span class="pnum">03</span>
+    <div class="project-row pr-extra" data-i="4" data-color="#fff5d1" data-kind="Internship · Mar–Apr 2025" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Spam Email Classifier">
+      <span class="pnum">05</span>
       <div class="project-main">
-        <h3>AI Chatbot for SkillHigh</h3>
-        <div class="tech">Python · Streamlit · NLP · Pandas · NumPy · 2025</div>
-        <div class="desc">An NLP chatbot built during my SkillHigh internship, served through a Streamlit interface.</div>
+        <h3>Spam Email Classifier</h3>
+        <div class="tech">Scikit-learn · NLTK · TF-IDF · Pandas · NumPy</div>
+        <div class="desc">A classic NLP pipeline that reads a message and makes the call: spam or ham.</div>
       </div>
       <span class="project-tag">Internship</span>
       <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
     </div>
 
-    <div class="project-row" data-color="#fff5d1" data-kind="Internship · Mar–Apr 2025">
-      <span class="pnum">04</span>
+    <div class="project-row pr-extra" data-i="5" data-color="#7b61ff" data-text="#fff" data-kind="Computer vision project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Face Mask Detection">
+      <span class="pnum">06</span>
       <div class="project-main">
-        <h3>Spam Email Classifier</h3>
-        <div class="tech">Scikit-learn · NLTK · Pandas · NumPy · Mar–Apr 2025</div>
-        <div class="desc">A classic NLP pipeline that separates spam from real email.</div>
+        <h3>Face Mask Detection</h3>
+        <div class="tech">OpenCV · Deep Learning · Image Classification</div>
+        <div class="desc">Computer vision that checks images or camera frames and flags who&#x27;s wearing a mask, and who isn&#x27;t.</div>
+      </div>
+      <span class="project-tag">Computer Vision</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row pr-extra" data-i="6" data-color="#5b3df5" data-text="#fff" data-kind="AI · NLP project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: VidVersityQG">
+      <span class="pnum">07</span>
+      <div class="project-main">
+        <h3>VidVersityQG</h3>
+        <div class="tech">Speech-to-Text · Transformers · Question Generation · Video</div>
+        <div class="desc">Turns educational videos into question sets for revision, assessment and interactive learning.</div>
+      </div>
+      <span class="project-tag">EdTech AI</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row pr-extra" data-i="7" data-color="#0e0e14" data-text="#fff" data-kind="Personal project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Expense Tracker">
+      <span class="pnum">08</span>
+      <div class="project-main">
+        <h3>Expense Tracker</h3>
+        <div class="tech">Supabase · SQL · CRUD · Web App</div>
+        <div class="desc">A fast, clean tracker that logs daily spending by category and shows exactly where the money goes.</div>
+      </div>
+      <span class="project-tag">Personal</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row pr-extra" data-i="8" data-color="#fff5d1" data-kind="Product concept · Voice-first prototype" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Saathi">
+      <span class="pnum">09</span>
+      <div class="project-main">
+        <h3>Saathi</h3>
+        <div class="tech">Voice UI · Speech Recognition · Conversational AI · Prompt Design</div>
+        <div class="desc">A voice-first AI companion for elderly people: no typing, no menus, just conversation with captions and familiar voices.</div>
+      </div>
+      <span class="project-tag">Prototype</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+
+    <div class="project-row pr-extra" data-i="9" data-color="#7b61ff" data-text="#fff" data-kind="Findiag Innovation · Apr–Sep 2026" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: Visvas Website">
+      <span class="pnum">10</span>
+      <div class="project-main">
+        <h3>Visvas Website</h3>
+        <div class="tech">Figma · UI/UX · Branding · Responsive Web</div>
+        <div class="desc">The web home of Visvas, Findiag Innovation&#x27;s product studio: services, process, work and learning in one consistent brand.</div>
       </div>
       <span class="project-tag">Internship</span>
       <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
     </div>
+
+    <div class="project-row pr-extra" data-i="10" data-color="#ffc928" data-kind="Findiag Innovation · Apr–Sep 2026" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details: AI Workflow Automation">
+      <span class="pnum">11</span>
+      <div class="project-main">
+        <h3>AI Workflow Automation</h3>
+        <div class="tech">Make · Zapier · n8n · APIs · AI Integration</div>
+        <div class="desc">Automations that connect apps, data and AI so repetitive business steps run on their own.</div>
+      </div>
+      <span class="project-tag">Automation</span>
+      <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+    </div>
+  </div>
+  <div class="pr-more-wrap reveal">
+    <button class="btn pr-more" id="prMore" aria-expanded="false" aria-controls="projectList"><span><b class="pr-more-t">Show all 11 projects</b><svg class="pr-more-i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="pr-more-hint">+7 more builds</div>
   </div>
 </section>
 
@@ -968,6 +1151,104 @@
       peek.style.setProperty('--rot', Math.max(Math.min(vx * .08, 10), -10) + 'deg');
       requestAnimationFrame(loop);
     })();
+  })();
+
+
+  // ---- projects: show more / show less ----
+  (function(){
+    const btn = document.getElementById('prMore'), list = document.getElementById('projectList');
+    const extras = [...list.querySelectorAll('.pr-extra')];
+    const t = btn.querySelector('.pr-more-t'), hint = document.querySelector('.pr-more-hint');
+    const total = list.querySelectorAll('.project-row').length;
+    btn.addEventListener('click', ()=>{
+      const open = !list.classList.contains('expanded');
+      list.classList.toggle('expanded', open);
+      btn.setAttribute('aria-expanded', open);
+      t.textContent = open ? 'Show less' : 'Show all ' + total + ' projects';
+      hint.style.visibility = open ? 'hidden' : '';
+      extras.forEach((r,k)=> r.style.animationDelay = (k*60) + 'ms');
+      if(open){ extras[0].focus({preventScroll:true}); }
+      else { list.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'}); }
+    });
+  })();
+
+  // ---- projects: click to open the detail pop-up ----
+  const PROJECTS = [{"title": "Video-Based MCQ Generator", "tagline": "Hit play. Get a quiz.", "kind": "Final-year B.E. project · Jul–Dec 2025", "color": "#ffc928", "text": null, "award": "Selected for state-level poster exhibition", "overview": "Watching a lecture isn't the same as learning it. AVP closes that gap: give it a YouTube link or an uploaded video and it turns the spoken content into a ready-to-take MCQ quiz, so learners can check what actually stuck, the moment the video ends.", "flow": [["Video in", "YouTube link or upload, pulled with yt-dlp / MoviePy"], ["Listen", "Audio extracted and transcribed by Whisper"], ["Slice", "Transcript cleaned and chunked with NLTK"], ["Ask", "Gemini 2.5 Flash and Hugging Face models (T5, BERT QA) generate questions and pin down answers"], ["Quiz", "MCQ options built, then played and scored in Streamlit"]], "stack": ["Python", "Whisper", "Gemini 2.5 Flash", "Hugging Face Transformers", "T5", "BERT QA", "PyTorch", "NLTK", "yt-dlp", "MoviePy", "Streamlit"], "role": "Built the whole pipeline end to end: video ingestion, transcription, transcript processing, model integration, MCQ generation and the quiz interface.", "highlights": ["Selected for a state-level poster exhibition", "Works with YouTube links or uploaded videos", "Instant scoring turns passive watching into active recall"]}, {"title": "SkillHigh AI Chatbot", "tagline": "Ask anything. Get answers grounded in real content.", "kind": "Internship project · SkillHigh · Sep–Oct 2025", "color": "#5b3df5", "text": "#fff", "award": null, "overview": "Students kept asking the same things: which course, how internships work, what comes next. This chatbot answers instantly, pulling from SkillHigh's own FAQ and course content so every reply stays accurate instead of improvised.", "flow": [["Gather", "FAQs and course info structured as clean JSON"], ["Embed", "Text turned into meaning-rich vectors with Sentence Transformers"], ["Index", "Vectors stored in FAISS for lightning-fast lookup"], ["Retrieve", "Semantic search finds the most relevant context for each question"], ["Answer", "A RAG flow writes a context-grounded reply in a Streamlit chat"]], "stack": ["Python", "NLP", "Sentence Transformers", "FAISS", "RAG", "Hugging Face Transformers", "NumPy", "Pandas", "JSON", "Streamlit"], "role": "Built the knowledge-retrieval flow, semantic search, response pipeline and chat interface, and delivered the finished chatbot during my SkillHigh AI & ML internship.", "highlights": ["Answers come from real company content, not guesswork", "Semantic search understands meaning, not just keywords", "Shipped as a working product during the internship"]}, {"title": "AI Crop Health & Disease Detection", "tagline": "Reading a field's health from a single photo.", "kind": "Deep Learning internship · Tekcogent · Feb–May 2026", "color": "#0e0e14", "text": "#fff", "award": null, "overview": "Crop-insurance claims under India's Pradhan Mantri Fasal Bima Yojana (PMFBY) depend on how quickly and fairly damage is assessed. This project applies deep learning to crop images to judge health, growth stage and visible disease or pest damage, making field assessment faster and more objective.", "flow": [["Capture", "Crop images collected or uploaded from the field"], ["Prepare", "Images preprocessed and labelled, drawing on datasets like PlantVillage and PlantDoc"], ["Train", "Image classifiers (MobileNetV2, ResNet50) and YOLO detection explored and evaluated"], ["Detect", "Crop condition and visible damage identified"], ["Report", "Findings presented for review and crop-loss analysis"]], "stack": ["Python", "Deep Learning", "Computer Vision", "TensorFlow / Keras", "OpenCV", "MobileNetV2", "ResNet50", "YOLO", "Streamlit"], "role": "Worked on the image-analysis pipeline (datasets, candidate models and evaluation) and on how the system could plug into an app or API for field teams.", "highlights": ["Real-world AI for a national-scale insurance scheme", "Supports faster, more objective crop-loss analysis", "Earned a certification in DL-driven crop health & loss analysis for PMFBY"]}, {"title": "Railway Object Detection", "tagline": "Eyes on the track.", "kind": "Academic · Team of 4 · May–Jun 2024", "color": "#ffc928", "text": null, "award": null, "overview": "Obstacles on railway tracks are a serious safety risk. As part of a four-member team, I applied YOLO object detection to railway images and video so relevant objects are found and clearly marked.", "flow": [["Collect", "Railway images gathered and annotated"], ["Prepare", "Dataset organised for training and validation"], ["Train", "YOLO (YOLOv8) model trained and validated"], ["Infer", "Detection run on images or video"], ["Mark", "Bounding boxes and class labels drawn on every hit"]], "stack": ["Python", "YOLO / YOLOv8", "Computer Vision", "Object Detection", "OpenCV"], "role": "Collaborated in a four-member team on the YOLO-based approach, covering the data, training and inference.", "highlights": ["Real teamwork on a real safety problem", "Single-pass YOLO detection, fast by design", "Visual output that anyone can read at a glance"]}, {"title": "Spam Email Classifier", "tagline": "Your inbox's bouncer.", "kind": "Internship · Mar–Apr 2025", "color": "#fff5d1", "text": null, "award": null, "overview": "Spam wastes time and hides real threats. This classifier reads email or message text and labels it spam or legitimate (ham), using a clean, proven machine-learning workflow from raw text to verdict.", "flow": [["Collect", "Labelled spam and ham messages"], ["Clean", "Text normalised, de-noised and tokenised with NLTK"], ["Vectorise", "Words turned into numbers with TF-IDF"], ["Train", "Classifier trained and evaluated with scikit-learn"], ["Predict", "New messages classified in an instant"]], "stack": ["Python", "Machine Learning", "NLP", "NLTK", "scikit-learn", "TF-IDF", "Pandas", "NumPy"], "role": "Prepared the message text, engineered the features, trained the classifier and tested its predictions on fresh messages.", "highlights": ["End-to-end ML: raw text in, verdict out", "Lightweight and fast: classic ML done right", "Solid grounding in text preprocessing and feature engineering"]}, {"title": "Face Mask Detection", "tagline": "Mask on? The model knows.", "kind": "Computer vision project", "color": "#7b61ff", "text": "#fff", "award": null, "overview": "A computer-vision system that looks at an image or a camera frame, finds the face and decides: mask or no mask. A practical public-safety use case built on core vision skills.", "flow": [["Dataset", "Face images with and without masks"], ["Prepare", "Images preprocessed and labelled"], ["Train", "An image-classification model learns the difference"], ["Scan", "Images or video frames processed with OpenCV"], ["Flag", "Mask / no-mask labels drawn right on screen"]], "stack": ["Python", "Computer Vision", "Deep Learning", "OpenCV", "Image Classification"], "role": "Built the face-mask detection workflow, from preparing image data to running predictions on images and video frames.", "highlights": ["Works on still images and video frames", "Clear on-screen labels for instant visual feedback", "A practical, public-safety application of computer vision"]}, {"title": "VidVersityQG", "tagline": "Every lecture, a ready-made revision set.", "kind": "AI · NLP project", "color": "#5b3df5", "text": "#fff", "award": null, "overview": "Teachers spend hours writing questions, and students need practice right after the lesson. VidVersityQG converts educational video into structured questions that support revision, assessment and interactive learning.", "flow": [["Video", "An educational video goes in"], ["Extract", "Audio and transcript pulled out"], ["Segment", "Transcript cleaned and split into meaningful sections"], ["Generate", "Questions created from the key content"], ["Organise", "Questions arranged for learning or assessment"]], "stack": ["Python", "AI / NLP", "Speech-to-Text", "Question Generation", "Transformers", "Video Processing"], "role": "Worked on the video-to-question pipeline: transcript extraction, segmentation and question generation focused on the content that matters.", "highlights": ["Built for educators and learners alike", "Turns passive content into active practice", "Questions focus on the ideas that matter most"]}, {"title": "Expense Tracker", "tagline": "Know where every rupee goes.", "kind": "Personal project", "color": "#0e0e14", "text": "#fff", "award": null, "overview": "Budgeting fails when logging is a chore. This web app makes it effortless: add an expense, tag a category, and see your history and summaries at a glance.", "flow": [["Add", "Expense entered in seconds"], ["Check", "Entry validated and categorised"], ["Save", "Stored securely in Supabase"], ["Fetch", "Transactions pulled back on demand"], ["See", "History and summaries shown at a glance"]], "stack": ["Supabase", "Database Design", "SQL", "CRUD Operations", "Web App Development", "UI Design"], "role": "Designed the interface for fast entry, chose Supabase as the backend, set up the database and wired it into the app.", "highlights": ["Quick entry, designed for daily use", "Spending insights by category at a glance", "Cloud-backed with Supabase"]}, {"title": "Saathi", "tagline": "A companion you simply talk to.", "kind": "Product concept · Voice-first prototype", "color": "#fff5d1", "text": null, "award": null, "overview": "Screens and menus shut many elderly people out of technology. Saathi flips that: open it and just talk. It listens, replies out loud with captions, lets users pick their language by voice, and explores familiar, personalised voice profiles.", "flow": [["Open", "The mic switches on instantly, with no buttons to hunt for"], ["Listen", "Speech captured and understood"], ["Think", "The assistant crafts a response"], ["Speak", "The reply is spoken aloud with live captions"], ["Personalise", "Language and voice profile chosen by voice"]], "stack": ["Voice UI/UX", "Speech Recognition", "Conversational AI", "Voice Synthesis Concepts", "Prompt Design", "Product Prototyping"], "role": "Shaped the whole voice-first experience: the instant-mic flow, an animated assistant with captions, a light-theme interface, language selection by voice and post-login voice profiles.", "highlights": ["Accessibility-first, designed around elderly users", "No typing at all, from the very first second", "Familiar voice profiles explored as a product concept"]}, {"title": "Visvas Website", "tagline": "Brand, story and site for a product studio.", "kind": "Findiag Innovation · Apr–Sep 2026", "color": "#7b61ff", "text": "#fff", "award": null, "overview": "Visvas is a product studio under Findiag Innovation, and it needed a home on the web that explains what it does and why to trust it. The site presents its services, five-step process, work and learning offerings in one clear, consistent brand.", "flow": [["Position", "Brand positioning and visual identity defined"], ["Structure", "Content mapped page by page"], ["Design", "Responsive layouts crafted in Figma"], ["Story", "Five-step process told clearly: Discover, Design, Build, Test & Deploy, Support"], ["Launch", "Published, then refined"]], "stack": ["UI/UX Design", "Figma", "Web Design", "Branding", "Content Structure", "Responsive Design"], "role": "Drove the website direction, brand presentation, service messaging, portfolio and case-study structure, and visual consistency across every page.", "highlights": ["Live, deployed website", "Clear five-step process storytelling", "One consistent brand across every page"]}, {"title": "AI Workflow Automation", "tagline": "Let the busywork run itself.", "kind": "Findiag Innovation · Apr–Sep 2026", "color": "#ffc928", "text": null, "award": null, "overview": "Copy-pasting between tools eats hours. These workflows connect apps and services, add AI where it adds value, and pass results to the next step, so manual handoffs disappear.", "flow": [["Spot", "Find the repetitive task worth automating"], ["Trigger", "Define what starts it and the inputs it needs"], ["Connect", "Apps and services linked on an automation platform"], ["Enhance", "AI processing added where it adds value"], ["Ship", "Outputs routed onward, then tested and monitored"]], "stack": ["Make.com", "Zapier", "n8n", "API Integrations", "Workflow Design", "AI Tool Integration"], "role": "Automated repetitive business workflows with Make during my Findiag internship, and explored Zapier and n8n for product and workflow planning.", "highlights": ["Manual steps replaced by self-running flows", "AI added only where it adds value", "Tested and monitored, not set-and-forget"]}];
+  (function(){
+    const pm = document.getElementById('pm'), $ = id => document.getElementById(id);
+    const rows = [...document.querySelectorAll('.project-row')];
+    const ring = document.getElementById('cursorRing'), peek = document.getElementById('peek');
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    let cur = 0, lastFocus = null;
+
+    function fill(i){
+      const p = PROJECTS[i], n = PROJECTS.length;
+      cur = i;
+      const head = $('pmHead');
+      head.style.setProperty('--c', p.color);
+      head.style.setProperty('--t', p.text || '#0e0e14');
+      head.dataset.num = String(i+1).padStart(2,'0');
+      $('pmKind').textContent = p.kind;
+      $('pmTitle').textContent = p.title;
+      $('pmTagline').textContent = p.tagline;
+      $('pmAward').textContent = p.award ? '★ ' + p.award : '';
+      $('pmAward').style.display = p.award ? '' : 'none';
+      $('pmOverview').textContent = p.overview;
+      $('pmFlow').innerHTML = p.flow.map((f,k)=>`<li style="transition-delay:${120 + k*70}ms"><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('');
+      $('pmRole').textContent = p.role;
+      $('pmStack').innerHTML = p.stack.map(s=>`<span>${esc(s)}</span>`).join('');
+      $('pmHl').innerHTML = p.highlights.map(h=>`<li>${esc(h)}</li>`).join('');
+      $('pmPrevT').textContent = PROJECTS[(i-1+n)%n].title;
+      $('pmNextT').textContent = PROJECTS[(i+1)%n].title;
+      $('pmCount').textContent = String(i+1).padStart(2,'0') + ' / ' + String(n).padStart(2,'0');
+      $('pmScroll').scrollTop = 0;
+    }
+    function open(i){
+      lastFocus = document.activeElement;
+      fill(i);
+      void pm.offsetWidth;
+      pm.classList.add('open'); pm.setAttribute('aria-hidden','false');
+      document.body.classList.add('pm-lock');
+      if(peek) peek.classList.remove('show');
+      if(ring) ring.classList.remove('labelled','hovering');
+      setTimeout(()=> pm.querySelector('.pm-close').focus({preventScroll:true}), 60);
+    }
+    function close(){
+      pm.classList.remove('open'); pm.setAttribute('aria-hidden','true');
+      document.body.classList.remove('pm-lock');
+      if(lastFocus) lastFocus.focus({preventScroll:true});
+    }
+    function go(d){
+      const n = PROJECTS.length, next = (cur + d + n) % n; cur = next;
+      const flow = $('pmFlow');
+      flow.querySelectorAll('li').forEach(li=>{ li.style.transitionDelay='0ms'; li.style.opacity=0; });
+      setTimeout(()=>{ fill(next); }, 140);
+    }
+
+    rows.forEach(row=>{
+      const i = +row.dataset.i;
+      row.addEventListener('click', ()=> open(i));
+      row.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(i); } });
+      if(ring){
+        row.addEventListener('mouseenter', ()=> ring.classList.add('labelled'));
+        row.addEventListener('mouseleave', ()=> ring.classList.remove('labelled'));
+      }
+    });
+    pm.querySelectorAll('[data-close]').forEach(el=> el.addEventListener('click', close));
+    $('pmPrev').addEventListener('click', ()=> go(-1));
+    $('pmNext').addEventListener('click', ()=> go(1));
+    document.addEventListener('keydown', e=>{
+      if(!pm.classList.contains('open')) return;
+      if(e.key === 'Escape') close();
+      else if(e.key === 'ArrowRight') go(1);
+      else if(e.key === 'ArrowLeft') go(-1);
+      else if(e.key === 'Tab'){
+        const f = [...pm.querySelectorAll('button')];
+        const first = f[0], last = f[f.length-1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
   })();
 
   // ---- figma mockup 3D tilt ----
